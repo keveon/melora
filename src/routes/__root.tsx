@@ -103,12 +103,17 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         {/* Plausible 隐私友好统计（自托管）：key 在 pla-r77Ix… 的脚本 + init 调用，
             只在浏览器执行，不涉及任何服务端凭据。
             注：刻意不加 SRI/integrity——自托管实例升级会原地更换脚本内容，
-            钉死哈希会让统计静默失效（Plausible 官方集成模式亦无 SRI）。 */}
-        <script
-          async
-          src="https://analytics.keveon.com/js/pa-r77Ix6SUlJNYicJ0c58vp.js"
-        />
-        <script>{`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`}</script>
+            钉死哈希会让统计静默失效（Plausible 官方集成模式亦无 SRI）。
+            仅生产构建加载：dev/e2e 不外呼统计服务，页面 load 不被慢网络拖住。 */}
+        {import.meta.env.PROD && (
+          <>
+            <script
+              async
+              src="https://analytics.keveon.com/js/pa-r77Ix6SUlJNYicJ0c58vp.js"
+            />
+            <script>{`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`}</script>
+          </>
+        )}
         <HeadContent />
       </head>
       <body>
